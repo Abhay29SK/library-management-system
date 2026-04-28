@@ -1,0 +1,237 @@
+# 📘 Library Management System Documentation
+
+---
+
+## 1. 📌 Introduction
+
+The **Library Management System** is a console-based Java application developed using Object-Oriented Programming (OOP) principles.
+It allows management of books and members, and supports borrowing and returning of books.
+
+The system is designed to demonstrate core OOP concepts such as **encapsulation, modularity, and class interaction**.
+
+---
+
+## 2. 🎯 Objectives
+
+* To implement OOP concepts in Java
+* To design classes with proper encapsulation
+* To manage relationships between objects (Book ↔ Member)
+* To create a menu-driven application
+* To perform real-world operations like borrowing and returning books
+
+---
+
+## 3. 🏗️ System Architecture
+
+```
+User (Scanner Input)
+        ↓
+LibrarySystem (Main Controller)
+        ↓
+Library (Business Logic)
+        ↓
+Book & Member (Data Classes)
+```
+
+---
+
+## 4. 📊 UML Class Diagram
+
+```
++----------------------+
+|        Book          |
++----------------------+
+| - isbn : String      |
+| - title : String     |
+| - author : String    |
+| - genre : String     |
+| - isAvailable : bool |
++----------------------+
+| + getters/setters    |
+| + display()          |
++----------------------+
+
++----------------------+
+|       Member         |
++----------------------+
+| - memberId : String  |
+| - name : String      |
+| - contact : String   |
+| - borrowedBooks      |
++----------------------+
+| + borrowBook()       |
+| + returnBook()       |
++----------------------+
+
++----------------------+
+|       Library        |
++----------------------+
+| - books : ArrayList  |
+| - members : ArrayList|
++----------------------+
+| + addBook()          |
+| + addMember()        |
+| + findBook()         |
+| + findMember()       |
+| + search()           |
++----------------------+
+
++----------------------+
+|   LibrarySystem      |
++----------------------+
+| + main()             |
+| + menu methods       |
++----------------------+
+```
+
+---
+
+## 5. 🔄 System Workflow
+
+### Add Book
+
+1. User selects option
+2. Inputs book details
+3. Book object is created
+4. Stored in Library
+
+### Register Member
+
+1. User enters member details
+2. Member object created
+3. Stored in Library
+
+### Borrow Book
+
+1. Member ID + Book ISBN entered
+2. System checks availability
+3. Book assigned to member
+4. Status updated
+
+### Return Book
+
+1. Member returns book
+2. Book removed from member list
+3. Availability restored
+
+---
+
+## 6. 🧠 OOP Concepts Used
+
+### Encapsulation
+
+* All fields are private
+* Access via getters/setters
+
+### Abstraction
+
+* Logic separated into different classes
+
+### Modularity
+
+* Each class has a specific responsibility
+
+### Association
+
+* Member has relationship with Book (borrowedBooks list)
+
+---
+
+## 7. 📐 Data Structures Used
+
+| Structure       | Purpose                 |
+| --------------- | ----------------------- |
+| ArrayList       | Store books and members |
+| ArrayList<Book> | Track borrowed books    |
+
+---
+
+## 8. ⚙️ Functional Modules
+
+### Book Module
+
+* Stores book details
+* Tracks availability
+
+### Member Module
+
+* Stores member details
+* Handles borrowing and returning
+
+### Library Module
+
+* Manages books and members
+* Performs search operations
+
+### System Module
+
+* Handles user interaction
+* Controls program flow
+
+---
+
+## 9. 🔍 Search Functionality
+
+* Books can be searched using:
+
+  * Title
+  * Author
+  * Genre
+* Case-insensitive matching
+
+---
+
+## 10. 🔐 Validation & Error Handling
+
+* Checks book availability before borrowing
+* Handles invalid inputs using try-catch
+* Prevents null access (member/book not found)
+
+---
+
+## 11. 🧪 Testing
+
+| Test Case               | Expected Result          |
+| ----------------------- | ------------------------ |
+| Add Book                | Book stored successfully |
+| Borrow Available Book   | Success                  |
+| Borrow Unavailable Book | Error message            |
+| Return Book             | Success                  |
+| Invalid Member          | Error message            |
+
+---
+
+## 12. ⚠️ Limitations
+
+* Data stored in memory only
+* No persistent storage
+* Console-based interface
+
+---
+
+## 13. 🚀 Future Improvements
+
+* Add file storage (save/load data)
+* Add GUI interface
+* Improve search filters
+
+---
+
+## 14. 📂 Project Structure
+
+```
+com.library
+ ├── Book.java
+ ├── Member.java
+ ├── Library.java
+ └── LibrarySystem.java
+```
+
+---
+
+## 15. 📌 Conclusion
+
+This project successfully demonstrates the implementation of Object-Oriented Programming concepts in Java.
+It provides a simple and effective solution for managing library operations using modular and structured code.
+
+---
